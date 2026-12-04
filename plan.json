@@ -1,0 +1,205 @@
+{
+  "version": "2026-12-04-1",
+  "updated": "Dec 4, 2026",
+  "program": "Program #1",
+  "days": [
+    {
+      "day": "Monday",
+      "focus": "Day A \u2013 chest & triceps",
+      "rest": false,
+      "exercises": [
+        {
+          "name": "Neutral-grip dumbbell floor press",
+          "sets": 3,
+          "reps": "10-15",
+          "note": "20-25 lb each \u00b7 RPE 7 \u00b7 rest 90 s",
+          "video": "neutral-grip-floor-press.mp4"
+        },
+        {
+          "name": "Standing dumbbell shoulder press",
+          "sets": 3,
+          "reps": "10-15",
+          "note": "15-25 lb each \u00b7 RPE 7 \u00b7 rest 90 s",
+          "video": "standing-shoulder-press.mp4"
+        },
+        {
+          "name": "Deficit push-up (hands on dumbbells)",
+          "sets": 2,
+          "reps": "8-15",
+          "note": "bodyweight \u00b7 RPE 7 \u00b7 rest 75 s",
+          "video": "deficit-push-up.mp4"
+        },
+        {
+          "name": "Dumbbell floor fly",
+          "sets": 2,
+          "reps": "12-20",
+          "note": "10-20 lb each \u00b7 RPE 7 \u00b7 rest 60 s",
+          "video": "floor-fly.mp4"
+        },
+        {
+          "name": "Dumbbell overhead triceps extension",
+          "sets": 2,
+          "reps": "12-20",
+          "note": "15-25 lb each \u00b7 RPE 7 \u00b7 rest 60 s",
+          "video": "overhead-triceps-extension.mp4"
+        },
+        {
+          "name": "Dumbbell lateral raise",
+          "sets": 2,
+          "reps": "15-20",
+          "note": "5-15 lb each \u00b7 RPE 7 \u00b7 rest 45 s",
+          "video": "lateral-raise.mp4"
+        }
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "focus": "Day B \u2013 back & biceps",
+      "rest": false,
+      "exercises": [
+        {
+          "name": "Bent-over two-dumbbell row",
+          "sets": 3,
+          "reps": "10-15",
+          "note": "20-25 lb each \u00b7 RPE 7 \u00b7 rest 90 s"
+        },
+        {
+          "name": "Staggered-stance single-arm dumbbell row",
+          "sets": 3,
+          "reps": "10-15",
+          "note": "20-25 lb each \u00b7 RPE 7 \u00b7 rest 75 s"
+        },
+        {
+          "name": "Dumbbell pullover (lying on the floor)",
+          "sets": 2,
+          "reps": "12-20",
+          "note": "15-25 lb each \u00b7 RPE 7 \u00b7 rest 60 s"
+        },
+        {
+          "name": "Bent-over dumbbell reverse fly",
+          "sets": 2,
+          "reps": "12-20",
+          "note": "5-15 lb each \u00b7 RPE 7 \u00b7 rest 60 s"
+        },
+        {
+          "name": "Dumbbell curl",
+          "sets": 3,
+          "reps": "10-15",
+          "note": "15-25 lb each \u00b7 RPE 7 \u00b7 rest 60 s"
+        },
+        {
+          "name": "Hammer curl",
+          "sets": 2,
+          "reps": "10-15",
+          "note": "15-25 lb each \u00b7 RPE 7 \u00b7 rest 60 s"
+        }
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "focus": "Rest day",
+      "rest": true,
+      "exercises": []
+    },
+    {
+      "day": "Thursday",
+      "focus": "Day C \u2013 shoulders & arms",
+      "rest": false,
+      "exercises": [
+        {
+          "name": "Half-kneeling single-arm dumbbell press",
+          "sets": 3,
+          "reps": "10-15",
+          "note": "20-25 lb each \u00b7 RPE 7 \u00b7 rest 75 s"
+        },
+        {
+          "name": "Push-up",
+          "sets": 3,
+          "reps": "8-15",
+          "note": "bodyweight \u00b7 RPE 7 \u00b7 rest 75 s"
+        },
+        {
+          "name": "Dumbbell lateral raise",
+          "sets": 3,
+          "reps": "12-20",
+          "note": "5-15 lb each \u00b7 RPE 7 \u00b7 rest 45 s",
+          "video": "lateral-raise.mp4"
+        },
+        {
+          "name": "Prone Y-T raise",
+          "sets": 2,
+          "reps": "12-15",
+          "note": "bodyweight \u00b7 RPE 7 \u00b7 rest 45 s"
+        },
+        {
+          "name": "Zottman curl",
+          "sets": 2,
+          "reps": "10-15",
+          "note": "10-20 lb each \u00b7 RPE 7 \u00b7 rest 60 s"
+        },
+        {
+          "name": "Dumbbell skull crusher (on the floor)",
+          "sets": 2,
+          "reps": "12-20",
+          "note": "10-20 lb each \u00b7 RPE 7 \u00b7 rest 60 s"
+        }
+      ]
+    },
+    {
+      "day": "Friday",
+      "focus": "Rest day",
+      "rest": true,
+      "exercises": []
+    },
+    {
+      "day": "Saturday",
+      "focus": "Day D (optional) \u2013 chest & arms pump",
+      "rest": false,
+      "exercises": [
+        {
+          "name": "Dumbbell squeeze press (on the floor)",
+          "sets": 3,
+          "reps": "12-20",
+          "note": "15-25 lb each \u00b7 RPE 7 \u00b7 rest 75 s"
+        },
+        {
+          "name": "Standing dumbbell Arnold press",
+          "sets": 2,
+          "reps": "10-15",
+          "note": "10-20 lb each \u00b7 RPE 7 \u00b7 rest 75 s"
+        },
+        {
+          "name": "Close-grip push-up",
+          "sets": 2,
+          "reps": "8-15",
+          "note": "bodyweight \u00b7 RPE 7 \u00b7 rest 60 s"
+        },
+        {
+          "name": "Dumbbell lateral raise",
+          "sets": 2,
+          "reps": "15-20",
+          "note": "5-15 lb each \u00b7 RPE 7 \u00b7 rest 45 s",
+          "video": "lateral-raise.mp4"
+        },
+        {
+          "name": "Dumbbell concentration curl",
+          "sets": 2,
+          "reps": "12-15",
+          "note": "10-20 lb each \u00b7 RPE 7 \u00b7 rest 45 s"
+        },
+        {
+          "name": "Dumbbell triceps kickback",
+          "sets": 2,
+          "reps": "12-20",
+          "note": "5-15 lb each \u00b7 RPE 7 \u00b7 rest 45 s"
+        }
+      ]
+    },
+    {
+      "day": "Sunday",
+      "focus": "Rest day",
+      "rest": true,
+      "exercises": []
+    }
+  ]
+}
