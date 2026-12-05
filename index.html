@@ -317,6 +317,35 @@ background:linear-gradient(120deg, rgba(121,70,220,.22), rgba(70,179,233,.16));b
 .fl li em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
 .fl .x{width:30px;height:30px;border-radius:9px;color:var(--muted);font-size:16px}
 .fl .x.armed{background:rgba(140,66,196,.25);color:var(--text);font-size:11px;width:auto;padding:0 8px}
+
+/* Light look 6 AM-6 PM, dark look 6 PM-6 AM (set by the clock script at the end) */
+html.light{--black:#f3f1f8;--indigo:#e6ddfa;--navy:#dceaf8;--steel:#5b5770;--text:#17142a;--muted:#5f5b74;
+--cyan:#1279b8;--blue:#3a63b0;--violet:#6a35c9;--purple:#7a33b0;
+--card:linear-gradient(120deg,#ffffff 0%,#f7f5fc 50%,#eef5fd 100%);
+--ring:0 0 0 1px rgba(60,50,100,.16),0 8px 22px rgba(40,30,80,.12)}
+html.light,html.light body{background:#f3f1f8}
+html.light body{background:radial-gradient(70% 45% at 0% 20%,rgba(121,70,220,.12),transparent 70%),radial-gradient(70% 45% at 100% 35%,rgba(70,179,233,.14),transparent 70%),#f3f1f8;background-attachment:fixed}
+html.light .hero{box-shadow:0 0 0 1.5px rgba(91,87,112,.35),-8px 0 22px rgba(121,70,220,.18),8px 0 22px rgba(70,179,233,.2)}
+html.light .btn.primary{color:#fff}
+html.light .btn.ghost{background:rgba(40,30,80,.05);box-shadow:inset 0 0 0 1px rgba(60,50,100,.25)}
+html.light .btn.done{background:rgba(18,121,184,.1)}
+html.light .scrim{background:rgba(30,24,60,.35)}
+html.light .sheet{background:linear-gradient(180deg,#ffffff,#f4f2fa)}
+html.light .planNote{background:#fff;color:var(--text)}
+html.light .status.check{color:#fff}
+html.light .delta.down,html.light .bad{color:#7a33b0!important}
+html.light .easy b,html.light .tip{color:#6a35c9}
+html.light .ph span{background:rgba(255,255,255,.85);color:var(--text)}
+html.light input,html.light select,html.light textarea{color:var(--text)}
+html.light .logo{filter:drop-shadow(0 6px 14px rgba(40,30,80,.25))}
+
+/* Day view: always-visible close and day-to-day arrows */
+.daynav{position:sticky;top:-1px;z-index:5;display:flex;gap:8px;margin:-4px -4px 10px;padding:6px 4px;background:inherit;border-radius:14px}
+.dnb{flex:1;min-height:44px;border-radius:12px;font-weight:700;font-size:15px;background:rgba(197,194,213,.1);box-shadow:inset 0 0 0 1px rgba(197,194,213,.3)}
+.dnx{background:linear-gradient(100deg,var(--violet),var(--blue) 55%,var(--cyan));color:#fff;box-shadow:none}
+html.light .dnb{background:rgba(40,30,80,.05);box-shadow:inset 0 0 0 1px rgba(60,50,100,.25)}
+html.light .dnx{background:linear-gradient(100deg,var(--violet),var(--blue) 55%,var(--cyan));box-shadow:none}
+#dayScrim .sheet{background-attachment:local}
 </style>
 </head>
 <body>
@@ -633,6 +662,11 @@ background:linear-gradient(120deg, rgba(121,70,220,.22), rgba(70,179,233,.16));b
 <div class="scrim" id="dayScrim" role="dialog" aria-modal="true" aria-labelledby="dayTitle">
 <div class="sheet">
 <div class="grab"></div>
+<div class="daynav">
+<button type="button" class="dnb" id="dayPrev" aria-label="Previous day">&#8249; Prev</button>
+<button type="button" class="dnb dnx" id="dayX" aria-label="Close">&#10005; Close</button>
+<button type="button" class="dnb" id="dayNext" aria-label="Next day">Next &#8250;</button>
+</div>
 <h3 id="dayTitle"></h3>
 <p id="daySub"></p>
 <div id="dayBody"></div>
@@ -915,13 +949,29 @@ function openDemo(i){
   const v = $("demoVid"); v.src = src; $("demoScrim").classList.add("open");
   try { v.currentTime = 0; const pr = v.play(); if (pr && pr.catch) pr.catch(()=>{}); } catch(e){}
 }
-const EX_DEMOS = {};   // per-move demo clips published beside the page (batch 1 = Day A, Dec 4)
-[["Neutral-grip dumbbell floor press","neutral-grip-floor-press.mp4"],
- ["Deficit push-up (hands on dumbbells)","deficit-push-up.mp4"],
- ["Dumbbell floor fly","floor-fly.mp4"],
- ["Dumbbell overhead triceps extension","overhead-triceps-extension.mp4"],
- ["Dumbbell lateral raise","lateral-raise.mp4"],
- ["Standing dumbbell shoulder press","standing-shoulder-press.mp4"]
+const EX_DEMOS = {};   // per-move clay demo clips published beside the page (Days A-D, Dec 5)
+[["Neutral-grip dumbbell floor press","videos/neutral-grip-floor-press.mp4"],
+ ["Standing dumbbell shoulder press","videos/standing-shoulder-press.mp4"],
+ ["Deficit push-up (hands on dumbbells)","videos/deficit-push-up.mp4"],
+ ["Dumbbell floor fly","videos/floor-fly.mp4"],
+ ["Dumbbell overhead triceps extension","videos/overhead-triceps-extension.mp4"],
+ ["Dumbbell lateral raise","videos/lateral-raise.mp4"],
+ ["Bent-over two-dumbbell row","videos/bent-over-row.mp4"],
+ ["Staggered-stance single-arm dumbbell row","videos/staggered-single-arm-row.mp4"],
+ ["Dumbbell pullover (lying on the floor)","videos/floor-pullover.mp4"],
+ ["Bent-over dumbbell reverse fly","videos/reverse-fly.mp4"],
+ ["Dumbbell curl","videos/dumbbell-curl.mp4"],
+ ["Hammer curl","videos/hammer-curl.mp4"],
+ ["Half-kneeling single-arm dumbbell press","videos/half-kneeling-press.mp4"],
+ ["Push-up","videos/push-up.mp4"],
+ ["Prone Y-T raise","videos/prone-y-t-raise.mp4"],
+ ["Zottman curl","videos/zottman-curl.mp4"],
+ ["Dumbbell skull crusher (on the floor)","videos/skull-crusher.mp4"],
+ ["Dumbbell squeeze press (on the floor)","videos/squeeze-press.mp4"],
+ ["Standing dumbbell Arnold press","videos/arnold-press.mp4"],
+ ["Close-grip push-up","videos/close-grip-push-up.mp4"],
+ ["Dumbbell concentration curl","videos/concentration-curl.mp4"],
+ ["Dumbbell triceps kickback","videos/triceps-kickback.mp4"]
 ].forEach(([n, src]) => EX_DEMOS[n.trim().replace(/\s+/g," ").toLowerCase()] = src);
 function exDemo(x){ return (x && (x.demo || EX_DEMOS[norm(x.name)])) || ""; }
 const isVideoFile = s => /\.(mp4|m4v|mov|webm)(\?|#|$)/i.test(s);
@@ -929,12 +979,36 @@ let demoTry = 0, demoDay = null;
 function demoBlob(v, src, id){   // iPhone fallback: load the whole clip, then play it from memory
   if (id !== demoTry || v.dataset.blob === src) return;
   v.dataset.blob = src; $("demoMsg").textContent = "Loading clip…";
-  fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => {
+  const p = location.pathname, dir = p.endsWith("/") ? p : p + "/";
+  const tries = [...new Set([src, new URL(src, location.href).href, location.origin + dir + src,
+                 location.origin + p.replace(/[^/]*$/, "") + src])];
+  let why = "";
+  const next = k => {
     if (id !== demoTry) return;
-    v.src = URL.createObjectURL(new Blob([b], { type:"video/mp4" }));
+    if (k >= tries.length) return viaScript();
+    fetch(tries[k], { cache:"no-store" }).then(r => { if (!r.ok){ why = "status " + r.status; throw 0; } return r.blob(); }).then(b => {
+      if (id !== demoTry) return;
+      v.src = URL.createObjectURL(new Blob([b], { type:"video/mp4" }));
+      $("demoMsg").textContent = "Tap ▶ on the video if it doesn't start.";
+      const pr = v.play(); if (pr && pr.catch) pr.catch(()=>{});
+    }).catch(e => { if (!why) why = e && e.message ? e.message : "network"; next(k + 1); });
+  };
+  const play = b => {
+    if (id !== demoTry) return;
+    v.src = URL.createObjectURL(b);
     $("demoMsg").textContent = "Tap ▶ on the video if it doesn't start.";
     const pr = v.play(); if (pr && pr.catch) pr.catch(()=>{});
-  }).catch(() => { if (id === demoTry) $("demoMsg").textContent = "Couldn't load this clip. Check your connection and try again."; });
+  };
+  const fromB64 = t => { const bin = atob(t), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type:"video/mp4" }); };
+  const viaScript = () => {   // last resort: the clip packed as a script file, for viewers that block video and fetch
+    const have = window.__clip && window.__clip[src]; if (have) return play(fromB64(have));
+    const sc = document.createElement("script"); sc.src = src + ".js";
+    sc.onload = () => { const t = window.__clip && window.__clip[src]; t ? play(fromB64(t)) : fail("empty"); };
+    sc.onerror = () => fail("script blocked");
+    document.head.appendChild(sc);
+  };
+  const fail = w => { if (id === demoTry) $("demoMsg").textContent = "Couldn't load this clip (" + why + ", " + w + "). Close the app fully, reopen it and try again."; };
+  next(0);
 }
 function openDemoSrc(src){
   const v = $("demoVid"), id = ++demoTry; delete v.dataset.blob;
@@ -1258,6 +1332,9 @@ function openDay(i){
   $("dayScrim").classList.add("open");
 }
 function closeDay(){ $("dayScrim").classList.remove("open"); }
+$("dayX").addEventListener("click", e => { e.stopPropagation(); closeDay(); });
+$("dayPrev").addEventListener("click", e => { e.stopPropagation(); openDay((dayIdx + 6) % 7); $("dayScrim").querySelector(".sheet").scrollTop = 0; });
+$("dayNext").addEventListener("click", e => { e.stopPropagation(); openDay((dayIdx + 1) % 7); $("dayScrim").querySelector(".sheet").scrollTop = 0; });
 $("demoClose").addEventListener("click", closeDemo);
 $("demoFull").addEventListener("click", fullDemo);
 $("demoScrim").addEventListener("click", e => { if (e.target === $("demoScrim")) closeDemo(); });
@@ -2216,6 +2293,15 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 
 render();
 checkPlan();
+</script>
+<script>
+{ // light look in the daytime, dark look at night
+  const setLook = () => { const h = new Date().getHours(), light = h >= 6 && h < 18;
+    document.documentElement.classList.toggle("light", light);
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#f3f1f8" : "#01000a"; };
+  setLook(); setInterval(setLook, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) setLook(); });
+}
 </script>
 </body>
 </html>
