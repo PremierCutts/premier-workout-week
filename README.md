@@ -5,7 +5,7 @@ Carlos's workout calendar, hosted on GitHub Pages.
 ## How updates work
 - `index.html` is the app. It runs fully on the phone; logs stay on the phone.
 - `plan.json` is the weekly plan. When `version` changes, the app loads the new plan once the next time it opens, and shows "New plan loaded".
-- The .mp4 files are the per-move demo clips (720×1280 MP4, H.264).
+- `videos/` holds the per-move demo clips (vertical MP4, H.264) and a `.mp4.js` backup copy of each.
 
 ## For Grok: updating the plan
 Edit only `plan.json` (and add clips beside it). Keep this shape:
@@ -32,5 +32,5 @@ Rules:
 - List all 7 days. Rest days: `"rest": true` with no exercises.
 - Equipment: dial dumbbells 5–25 lb per hand in 2.5 lb steps, bodyweight, a chair, push-up bars, floor. No bench, barbell, machines or cables.
 - Keep the `note` format: "20-25 lb each · RPE 7 · rest 90 s".
-- New clip: upload it next to index.html with a lowercase-hyphen name, then set that exercise's `"video"`.
+- New clip: upload it into `videos/` with a lowercase-hyphen name, then set that exercise's `"video"` to `videos/<name>.mp4`. Every `"video"` path starts with `videos/`.
 - Never put passwords, tokens or keys in this repo.
