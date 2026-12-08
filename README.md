@@ -33,4 +33,4 @@ Rules:
 - Equipment: dial dumbbells 5–25 lb per hand in 2.5 lb steps, bodyweight, a chair, push-up bars, floor. No bench, barbell, machines or cables.
 - Keep the `note` format: "20-25 lb each · RPE 7 · rest 90 s".
 - New clip: upload it into `videos/` with a lowercase-hyphen name, then set that exercise's `"video"` to `videos/<name>.mp4`. Every `"video"` path starts with `videos/`.
-- Never put passwords, tokens or keys in this repo.
+- Never put passwords, tokens, keys or body stats (weight, body fat, scale readings) in this repo. It is public; weigh-ins stay on the phone.
