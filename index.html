@@ -1670,6 +1670,21 @@ renderLifts();
 const KEY_BODY = "pww.body.v1";
 let body = load(KEY_BODY, []); if (!Array.isArray(body)) body = [];
 body.sort((a,b) => a.t - b.t);
+// One-time add (Dec 14, 2026): Carlos's weigh-in from Premier's Scale, 220.1 lb at 7:04 AM.
+// Runs once per phone. Skips any day that already has a weigh-in, so nothing he logged himself is replaced.
+try {
+  const MIG_BW = "pww.mig.body.20261214";
+  if (!localStorage.getItem(MIG_BW)) {
+    const seeds = [
+      { id: "seed-20261214", w: 220.1, u: "lb", t: new Date(2026, 11, 14, 7, 4).getTime(),
+        bf: 19.7, mm: 167.7, vf: 14, sub: 15.8, skm: 51.8, water: 57.9, bmr: 2041, prot: 18.2, bone: 8.8, age: 48 }
+    ];
+    seeds.forEach(s => { if (!body.some(x => new Date(x.t).toDateString() === new Date(s.t).toDateString())) body.push(s); });
+    body.sort((a,b) => a.t - b.t);
+    save(KEY_BODY, body);
+    localStorage.setItem(MIG_BW, "1");
+  }
+} catch (e) {}
 const DAY = 86400000;
 
 function bodyUnit(){ return body.length ? (body[body.length-1].u || unit) : unit; }
