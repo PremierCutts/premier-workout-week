@@ -493,6 +493,8 @@ html.light .logo-day{display:block;filter:none}
 <div class="field" style="flex:0 0 auto"><label>&nbsp;</label>
 <div class="unit" id="bUnitRow" style="margin:0"><button type="button" class="chip" data-u="lb" style="min-width:54px">lb</button><button type="button" class="chip" data-u="kg" style="min-width:54px">kg</button></div></div>
 </div>
+<button type="button" class="btn ghost" id="bPaste" style="width:100%;margin:0 0 10px">Paste scale numbers</button>
+<textarea id="bPasteBox" rows="3" placeholder="Paste the scale numbers here" style="display:none;width:100%;box-sizing:border-box;margin:0 0 10px;padding:10px 12px;border-radius:12px;font:inherit;font-size:16px;background:rgba(197,194,213,.06);color:inherit;border:1px solid rgba(70,179,233,.45)"></textarea>
 <details id="bMore" class="more">
 <summary>More from your scale</summary>
 <div class="mgrid" id="bFields"></div>
@@ -1707,7 +1709,9 @@ const MET = [
   ["bmr","BMR","kcal",1,"Calories your body burns at rest. More muscle raises it."],
   ["prot","Protein","%",1,"Protein share of your body. Tracks with muscle."],
   ["bone","Bone mass","lb",0,"Estimated bone weight. Barely moves."],
-  ["age","Metabolic age","",-1,"The scale's guess at the age your BMR matches. Lower is better."]
+  ["age","Metabolic age","",-1,"The scale's guess at the age your BMR matches. Lower is better."],
+  ["ffw","Fat-free weight","lb",1,"Everything that isn't fat: muscle, bone, water, organs."],
+  ["bmi","BMI","",-1,"Weight for your height. Doesn't know muscle from fat, so lean on body fat instead."]
 ];
 $("bFields").innerHTML = MET.map(m => `<div class="field"><label for="bm_${m[0]}">${m[1]}${m[2] ? " (" + m[2] + ")" : ""}</label><input type="text" id="bm_${m[0]}" inputmode="decimal"></div>`).join("");
 const fatLb = e => e.bf ? e.w * e.bf/100 : null;
@@ -1832,6 +1836,37 @@ function openBody(){
   setTimeout(() => $("bW").focus(), 50);
 }
 $("bodyCard").addEventListener("click", openBody);
+// Paste a weigh-in, e.g. "Weight 220.1 lb · Body fat 19.7% · Visceral fat 14 · ..."
+const PASTE_MAP = [
+  [/fat[\s-]*free|lean/i,"ffw"],[/visceral/i,"vf"],[/subcut/i,"sub"],[/skeletal/i,"skm"],
+  [/muscle/i,"mm"],[/water/i,"water"],[/bone/i,"bone"],[/bmr|basal/i,"bmr"],[/protein/i,"prot"],
+  [/metabolic|body\s*age/i,"age"],[/bmi/i,"bmi"],[/fat/i,"bf"],[/weight/i,"w"]
+];
+function parseScale(txt){
+  const out = {};
+  String(txt || "").split(/[\n;|·•,]+/).forEach(seg => {
+    const m = seg.match(/-?\d+(?:\.\d+)?/); if (!m) return;
+    const label = seg.slice(0, m.index); if (!/[a-z]/i.test(label)) return;
+    const hit = PASTE_MAP.find(([re]) => re.test(label)); if (!hit || out[hit[1]] != null) return;
+    out[hit[1]] = parseFloat(m[0]);
+    if (hit[1] === "w" && /\bkg\b/i.test(seg.slice(m.index))) out.kg = true;
+  });
+  return out;
+}
+function fillScale(txt){
+  const v = parseScale(txt), keys = Object.keys(v).filter(k => k !== "kg");
+  if (!keys.length){ $("bErr").textContent = "Couldn't find scale numbers in that text."; return false; }
+  if (v.w != null){ $("bW").value = num(v.w); setBodyUnit(v.kg ? "kg" : "lb"); }
+  MET.forEach(m => { if (v[m[0]] != null) $("bm_" + m[0]).value = num(v[m[0]]); });
+  $("bMore").open = true; $("bPasteBox").style.display = "none";
+  $("bErr").textContent = "Filled " + keys.length + " numbers. Check them, then tap Save weigh-in.";
+  return true;
+}
+$("bPaste").addEventListener("click", async () => {
+  try { const t = await navigator.clipboard.readText(); if (fillScale(t)) return; } catch(_){}
+  const box = $("bPasteBox"); box.value = ""; box.style.display = "block"; box.focus();
+});
+$("bPasteBox").addEventListener("input", e => { if (e.target.value.trim()) fillScale(e.target.value); });
 $("bodyClose").addEventListener("click", () => $("bodyScrim").classList.remove("open"));
 $("bodyScrim").addEventListener("click", e => { if (e.target === $("bodyScrim")) $("bodyScrim").classList.remove("open"); });
 $("bodySheet").addEventListener("submit", e => {
