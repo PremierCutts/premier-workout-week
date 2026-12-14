@@ -1,0 +1,23 @@
+{
+  "note": "Scale weigh-ins. Add one entry per day; never edit or remove old ones.",
+  "entries": [
+    {
+      "date": "2026-12-14",
+      "time": "07:04",
+      "weight": 220.1,
+      "unit": "lb",
+      "bmi": 32.6,
+      "bf": 19.7,
+      "vf": 14,
+      "age": 48,
+      "ffw": 176.7,
+      "sub": 15.8,
+      "water": 57.9,
+      "skm": 51.8,
+      "bone": 8.8,
+      "bmr": 2041,
+      "mm": 167.7,
+      "prot": 18.2
+    }
+  ]
+}

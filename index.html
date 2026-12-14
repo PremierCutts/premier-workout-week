@@ -1897,6 +1897,35 @@ $("bodyBody").addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("bodyScrim").classList.remove("open"); });
 renderBody();
+// Weigh-ins added by Claude/Grok in body.json. Each one is applied once; deleting it on the phone keeps it deleted.
+const KEY_BSEEN = "pww.bodyseen.v1";
+function syncBodyFile(){
+  if (!/^https?:/.test(location.protocol)) return;
+  fetch("body.json", { cache:"no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+    const list = d && Array.isArray(d.entries) ? d.entries : []; if (!list.length) return;
+    const seen = load(KEY_BSEEN, {}); let added = 0;
+    list.forEach(x => {
+      if (!x || !x.date || !(x.weight > 30)) return;
+      const id = "r-" + x.date + (x.time ? "-" + x.time : "");
+      if (seen[id]) return;
+      const [Y,M,D] = String(x.date).split("-").map(Number), [h,mi] = String(x.time || "07:00").split(":").map(Number);
+      const t = new Date(Y, M-1, D, h||0, mi||0).getTime(); if (!isFinite(t)) return;
+      const e = { id, w: +x.weight, u: x.unit === "kg" ? "kg" : "lb", t };
+      MET.forEach(m => { const v = x[m[0]]; if (v != null && isFinite(+v)) e[m[0]] = +v; });
+      const day = new Date(t).toDateString();
+      body = body.filter(b => new Date(b.t).toDateString() !== day);   // file wins for that day
+      body.push(e); seen[id] = 1; added++;
+    });
+    save(KEY_BSEEN, seen);
+    if (!added) return;
+    body.sort((a,b) => a.t - b.t); save(KEY_BODY, body); renderBody();
+    if ($("bodyScrim").classList.contains("open")) drawBodyHist();
+    const n = document.createElement("div"); n.className = "planNote"; n.textContent = added === 1 ? "New weigh-in added" : added + " weigh-ins added";
+    document.body.appendChild(n); setTimeout(() => n.remove(), 3500);
+  }).catch(() => {});
+}
+syncBodyFile();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) syncBodyFile(); });
 
 
 const saveGear = () => { gear = [...new Set(gear.map(Number).filter(x => x > 0))].sort((a,b) => a-b); save(KEY_GEAR, gear); };
