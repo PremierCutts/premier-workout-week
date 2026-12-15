@@ -1,5 +1,15 @@
 # Premier Workout Week
 
+## Latest Weigh-In Video
+
+Dec 8 vs Dec 14, 2026, 2:47
+
+[Watch the Dec 8 vs Dec 14 weigh-in video](weigh-in-videos/weighin-2026-12-08-vs-2026-12-14.mp4)
+
+[Raw video (fallback)](weigh-in-videos/weighin-2026-12-08-vs-2026-12-14.mp4?raw=true)
+
+<video src="https://github.com/PremierCutts/premier-workout-week/raw/main/weigh-in-videos/weighin-2026-12-08-vs-2026-12-14.mp4" controls width="640"></video>
+
 Carlos's workout calendar, hosted on GitHub Pages.
 
 ## How updates work
