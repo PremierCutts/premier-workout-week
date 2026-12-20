@@ -722,7 +722,7 @@ const DEFAULT_WEEK = [
   "url": "",
   "exercises": [
    {
-    "name": "Neutral-grip dumbbell floor press",
+    "name": "Seated dumbbell squeeze press (on a chair)",
     "sets": 3,
     "reps": "10-15",
     "note": "20-25 lb each · RPE 7 · rest 90 s"
@@ -734,13 +734,7 @@ const DEFAULT_WEEK = [
     "note": "15-25 lb each · RPE 7 · rest 90 s"
    },
    {
-    "name": "Deficit push-up (hands on dumbbells)",
-    "sets": 2,
-    "reps": "8-15",
-    "note": "bodyweight · RPE 7 · rest 75 s"
-   },
-   {
-    "name": "Dumbbell floor fly",
+    "name": "Seated forward-lean dumbbell fly (on a chair)",
     "sets": 2,
     "reps": "12-20",
     "note": "10-20 lb each · RPE 7 · rest 60 s"
@@ -778,7 +772,7 @@ const DEFAULT_WEEK = [
     "note": "20-25 lb each · RPE 7 · rest 75 s"
    },
    {
-    "name": "Dumbbell pullover (lying on the floor)",
+    "name": "Bent-over dumbbell straight-arm pullback",
     "sets": 2,
     "reps": "12-20",
     "note": "15-25 lb each · RPE 7 · rest 60 s"
@@ -816,16 +810,16 @@ const DEFAULT_WEEK = [
   "url": "",
   "exercises": [
    {
-    "name": "Half-kneeling single-arm dumbbell press",
+    "name": "Seated single-arm dumbbell press (on a chair)",
     "sets": 3,
     "reps": "10-15",
     "note": "20-25 lb each · RPE 7 · rest 75 s"
    },
    {
-    "name": "Push-up",
+    "name": "Seated dumbbell squeeze press (on a chair)",
     "sets": 3,
     "reps": "8-15",
-    "note": "bodyweight · RPE 7 · rest 75 s"
+    "note": "15-25 lb each · RPE 7 · rest 75 s"
    },
    {
     "name": "Dumbbell lateral raise",
@@ -834,10 +828,10 @@ const DEFAULT_WEEK = [
     "note": "5-15 lb each · RPE 7 · rest 45 s"
    },
    {
-    "name": "Prone Y-T raise",
+    "name": "Bent-over dumbbell Y-T raise (standing hip hinge)",
     "sets": 2,
     "reps": "12-15",
-    "note": "bodyweight · RPE 7 · rest 45 s"
+    "note": "3-5 lb each · RPE 7 · rest 45 s"
    },
    {
     "name": "Zottman curl",
@@ -846,10 +840,10 @@ const DEFAULT_WEEK = [
     "note": "10-20 lb each · RPE 7 · rest 60 s"
    },
    {
-    "name": "Dumbbell skull crusher (on the floor)",
+    "name": "Seated two-hand dumbbell overhead triceps extension (on a chair)",
     "sets": 2,
     "reps": "12-20",
-    "note": "10-20 lb each · RPE 7 · rest 60 s"
+    "note": "one 15-25 lb dumbbell · RPE 7 · rest 60 s"
    }
   ]
  },
@@ -867,10 +861,10 @@ const DEFAULT_WEEK = [
   "optional": true,
   "exercises": [
    {
-    "name": "Dumbbell squeeze press (on the floor)",
+    "name": "Seated forward-lean dumbbell fly (on a chair)",
     "sets": 3,
     "reps": "12-20",
-    "note": "15-25 lb each · RPE 7 · rest 75 s"
+    "note": "10-20 lb each · RPE 7 · rest 75 s"
    },
    {
     "name": "Standing dumbbell Arnold press",
@@ -879,10 +873,10 @@ const DEFAULT_WEEK = [
     "note": "10-20 lb each · RPE 7 · rest 75 s"
    },
    {
-    "name": "Close-grip push-up",
+    "name": "Standing dumbbell triceps kickback",
     "sets": 2,
     "reps": "8-15",
-    "note": "bodyweight · RPE 7 · rest 60 s"
+    "note": "10-15 lb each · RPE 7 · rest 60 s"
    },
    {
     "name": "Dumbbell lateral raise",
@@ -911,7 +905,6 @@ const DEFAULT_WEEK = [
   "url": ""
  }
 ];
-
 const KEY_WEEK = "pww.week.v4", KEY_DONE = "pww.done.v2", KEY_TIMER = "pww.timer.v2";
 function load(k, fallback){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; } }
 function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -965,27 +958,24 @@ function openDemo(i){
   const v = $("demoVid"); v.src = src; $("demoScrim").classList.add("open");
   try { v.currentTime = 0; const pr = v.play(); if (pr && pr.catch) pr.catch(()=>{}); } catch(e){}
 }
-const EX_DEMOS = {};   // per-move clay demo clips published beside the page (Days A-D, Dec 5)
-[["Neutral-grip dumbbell floor press","videos/neutral-grip-floor-press.mp4"],
+const EX_DEMOS = {};   // per-move clay demo clips published beside the page (Program #1, standing/chair, Dec 20)
+[["Seated dumbbell squeeze press (on a chair)","videos/seated-squeeze-press.mp4"],
  ["Standing dumbbell shoulder press","videos/standing-shoulder-press.mp4"],
- ["Deficit push-up (hands on dumbbells)","videos/deficit-push-up.mp4"],
- ["Dumbbell floor fly","videos/floor-fly.mp4"],
+ ["Seated forward-lean dumbbell fly (on a chair)","videos/seated-lean-fly.mp4"],
  ["Dumbbell overhead triceps extension","videos/overhead-triceps-extension.mp4"],
  ["Dumbbell lateral raise","videos/lateral-raise.mp4"],
  ["Bent-over two-dumbbell row","videos/bent-over-row.mp4"],
  ["Staggered-stance single-arm dumbbell row","videos/staggered-single-arm-row.mp4"],
- ["Dumbbell pullover (lying on the floor)","videos/floor-pullover.mp4"],
+ ["Bent-over dumbbell straight-arm pullback","videos/bent-over-pullback.mp4"],
  ["Bent-over dumbbell reverse fly","videos/reverse-fly.mp4"],
  ["Dumbbell curl","videos/dumbbell-curl.mp4"],
  ["Hammer curl","videos/hammer-curl.mp4"],
- ["Half-kneeling single-arm dumbbell press","videos/half-kneeling-press.mp4"],
- ["Push-up","videos/push-up.mp4"],
- ["Prone Y-T raise","videos/prone-y-t-raise.mp4"],
+ ["Seated single-arm dumbbell press (on a chair)","videos/seated-single-arm-press.mp4"],
+ ["Bent-over dumbbell Y-T raise (standing hip hinge)","videos/bent-over-y-t-raise.mp4"],
  ["Zottman curl","videos/zottman-curl.mp4"],
- ["Dumbbell skull crusher (on the floor)","videos/skull-crusher.mp4"],
- ["Dumbbell squeeze press (on the floor)","videos/squeeze-press.mp4"],
+ ["Seated two-hand dumbbell overhead triceps extension (on a chair)","videos/seated-two-hand-overhead-extension.mp4"],
  ["Standing dumbbell Arnold press","videos/arnold-press.mp4"],
- ["Close-grip push-up","videos/close-grip-push-up.mp4"],
+ ["Standing dumbbell triceps kickback","videos/triceps-kickback.mp4"],
  ["Dumbbell concentration curl","videos/concentration-curl.mp4"],
  ["Dumbbell triceps kickback","videos/triceps-kickback.mp4"]
 ].forEach(([n, src]) => EX_DEMOS[n.trim().replace(/\s+/g," ").toLowerCase()] = src);
@@ -1485,13 +1475,13 @@ const GROK_PROMPT = `Write my weekly workout plan as JSON only (no extra text), 
   "days": [
     { "day": "Monday", "focus": "Day A – chest & triceps", "video": "",
       "exercises": [
-        { "name": "Neutral-grip dumbbell floor press", "sets": 3, "reps": "10-15", "note": "20-25 lb each · RPE 7 · rest 90 s" },
+        { "name": "Seated dumbbell squeeze press (on a chair)", "sets": 3, "reps": "10-15", "note": "20-25 lb each · RPE 7 · rest 90 s" },
         { "name": "Standing dumbbell shoulder press", "sets": 3, "reps": "10-15", "note": "15-25 lb each · RPE 7 · rest 90 s" }
       ] },
     { "day": "Wednesday", "focus": "Rest day", "rest": true }
   ]
 }
-Rules: include all 7 days Monday–Sunday. "reps" is text (e.g. "8-10", "12 each side", "45 sec"). "video" is a YouTube link or "". Equipment: dumbbells 5–25 lb per hand and bodyweight only (no bench, barbell, machines or cables). Keep exercise names consistent week to week so my weight tracker matches them.`;
+Rules: include all 7 days Monday–Sunday. "reps" is text (e.g. "8-10", "12 each side", "45 sec"). "video" is a YouTube link or "". Equipment: dial dumbbells 5–25 lb per hand and a chair. Standing or seated only (no floor exercises, bench, barbell, machines or cables). Keep exercise names consistent week to week so my weight tracker matches them.`;
 
 let pending = null;
 function checkImport(){
@@ -1971,19 +1961,19 @@ function nextWeight(name){    // "go heavier" suggestion once you hit the top of
 }
 
 const SWAPS = {
-  // floor press -> squeeze press / push-up
-  chest: [["Neutral-grip dumbbell floor press","10-15","20-25 lb each · RPE 7 · rest 90 s"],["Dumbbell squeeze press (on the floor)","12-20","15-25 lb each · RPE 7 · rest 75 s"],["Push-up","8-15","bodyweight · RPE 7 · rest 75 s"],["Deficit push-up (hands on dumbbells)","8-15","bodyweight · RPE 7 · rest 75 s"],["Dumbbell floor fly","12-20","10-20 lb each · RPE 7 · rest 60 s"]],
-  // shoulder press -> half-kneeling press / pike push-up
-  press: [["Standing dumbbell shoulder press","10-15","15-25 lb each · RPE 7 · rest 90 s"],["Half-kneeling single-arm dumbbell press","10-15","20-25 lb each · RPE 7 · rest 75 s"],["Pike push-up","6-12","bodyweight · RPE 7 · rest 75 s"],["Standing dumbbell Arnold press","10-15","10-20 lb each · RPE 7 · rest 75 s"]],
-  // bent-over row <-> staggered single-arm row / doorframe towel row
-  row: [["Bent-over two-dumbbell row","10-15","20-25 lb each · RPE 7 · rest 90 s"],["Staggered-stance single-arm dumbbell row","10-15","20-25 lb each · RPE 7 · rest 75 s"],["Doorframe towel row","10-15","bodyweight · RPE 7 · rest 75 s"],["Dumbbell pullover (lying on the floor)","12-20","15-25 lb each · RPE 7 · rest 60 s"]],
-  // reverse fly -> prone Y-T raise
-  rear: [["Bent-over dumbbell reverse fly","12-20","5-15 lb each · RPE 7 · rest 60 s"],["Prone Y-T raise","12-15","bodyweight · RPE 7 · rest 45 s"]],
+  // seated squeeze press <-> seated fly
+  chest: [["Seated dumbbell squeeze press (on a chair)","10-15","20-25 lb each · RPE 7 · rest 90 s"],["Seated forward-lean dumbbell fly (on a chair)","12-20","10-20 lb each · RPE 7 · rest 60 s"]],
+  // standing press -> seated single-arm press / Arnold press
+  press: [["Standing dumbbell shoulder press","10-15","15-25 lb each · RPE 7 · rest 90 s"],["Seated single-arm dumbbell press (on a chair)","10-15","20-25 lb each · RPE 7 · rest 75 s"],["Standing dumbbell Arnold press","10-15","10-20 lb each · RPE 7 · rest 75 s"]],
+  // bent-over row <-> staggered row / straight-arm pullback
+  row: [["Bent-over two-dumbbell row","10-15","20-25 lb each · RPE 7 · rest 90 s"],["Staggered-stance single-arm dumbbell row","10-15","20-25 lb each · RPE 7 · rest 75 s"],["Bent-over dumbbell straight-arm pullback","12-20","15-25 lb each · RPE 7 · rest 60 s"]],
+  // reverse fly -> bent-over Y-T raise
+  rear: [["Bent-over dumbbell reverse fly","12-20","5-15 lb each · RPE 7 · rest 60 s"],["Bent-over dumbbell Y-T raise (standing hip hinge)","12-15","3-5 lb each · RPE 7 · rest 45 s"]],
   // curl -> hammer curl -> Zottman curl
   bi: [["Dumbbell curl","10-15","15-25 lb each · RPE 7 · rest 60 s"],["Hammer curl","10-15","15-25 lb each · RPE 7 · rest 60 s"],["Zottman curl","10-15","10-20 lb each · RPE 7 · rest 60 s"],["Dumbbell concentration curl","12-15","10-20 lb each · RPE 7 · rest 45 s"]],
-  // overhead extension -> kickback / close-grip push-up
-  tri: [["Dumbbell overhead triceps extension","12-20","15-25 lb each · RPE 7 · rest 60 s"],["Dumbbell triceps kickback","12-20","5-15 lb each · RPE 7 · rest 45 s"],["Close-grip push-up","8-15","bodyweight · RPE 7 · rest 60 s"],["Dumbbell skull crusher (on the floor)","12-20","10-20 lb each · RPE 7 · rest 60 s"]],
-  // lateral raise -> front raise
+  // overhead extension -> seated two-hand extension / kickback
+  tri: [["Dumbbell overhead triceps extension","12-20","15-25 lb each · RPE 7 · rest 60 s"],["Seated two-hand dumbbell overhead triceps extension (on a chair)","12-20","one 15-25 lb dumbbell · RPE 7 · rest 60 s"],["Standing dumbbell triceps kickback","8-15","10-15 lb each · RPE 7 · rest 60 s"],["Dumbbell triceps kickback","12-20","5-15 lb each · RPE 7 · rest 45 s"]],
+  // lateral raise -> front raise (standing)
   side: [["Dumbbell lateral raise","15-20","5-15 lb each · RPE 7 · rest 45 s"],["Dumbbell front raise","12-15","5-15 lb each · RPE 7 · rest 45 s"]]
 };
 const GROUP_OF = {}; Object.entries(SWAPS).forEach(([g, list]) => list.forEach(x => GROUP_OF[norm(x[0])] = g));
@@ -2177,17 +2167,24 @@ const TIPS = {};
  ["Dumbbell curl","Don't let your elbows drift forward or swing your body."],
  ["Hammer curl","Don't swing your body. Elbows stay pinned."],
  ["Zottman curl","Don't rush the way down. Palms down, lower for three."],
- ["Dumbbell concentration curl","Don't lift your elbow off your thigh."]
+ ["Dumbbell concentration curl","Don't lift your elbow off your thigh."],
+ ["Seated dumbbell squeeze press (on a chair)","Don't let the dumbbells drift apart. Crush them together the whole rep."],
+ ["Seated forward-lean dumbbell fly (on a chair)","Don't straighten your arms. Keep a soft bend and stay leaned forward."],
+ ["Bent-over dumbbell straight-arm pullback","Don't swing the weights. Arms stay nearly straight, squeeze your back."],
+ ["Seated single-arm dumbbell press (on a chair)","Don't lean away from the weight. Stay tall, ribs down."],
+ ["Bent-over dumbbell Y-T raise (standing hip hinge)","Don't lift with your lower back. Thumbs up, squeeze your upper back."],
+ ["Seated two-hand dumbbell overhead triceps extension (on a chair)","Don't let your elbows flare wide. Point them up."],
+ ["Standing dumbbell triceps kickback","Don't swing the weight. Only your forearm moves."]
 ].forEach(([n, tip]) => TIPS[norm(n)] = tip);
 
 const WARM = {
-  push: { warm:["Arm circles · 20 each way","Push-ups · 5 easy","Light floor press with 10s · 10","Band-free shoulder dislocates with a towel · 10"],
-          cool:["Chest stretch in a doorway · 30 sec each side","Overhead triceps stretch · 30 sec each arm","Child's pose · 30 sec"] },
-  pull: { warm:["Arm swings · 20","Light rows with 5s · 12","Prone Y-T raise · 8","Light curls with 5s · 12"],
+  push: { warm:["Arm circles · 20 each way","Easy standing press with 5s · 8","Light seated squeeze press with 10s · 10","Band-free shoulder dislocates with a towel · 10"],
+          cool:["Chest stretch in a doorway · 30 sec each side","Overhead triceps stretch · 30 sec each arm","Standing chest opener · 30 sec"] },
+  pull: { warm:["Arm swings · 20","Light rows with 5s · 12","Bent-over Y-T raise · 8","Light curls with 5s · 12"],
           cool:["Lat stretch holding a doorframe · 30 sec each","Biceps stretch on the wall · 30 sec each","Cat-cow · 8 slow reps"] },
-  shoulders: { warm:["Arm circles · 20 each way","Light lateral raises with 5s · 12","Push-ups · 5 easy","Wrist circles · 10 each way"],
+  shoulders: { warm:["Arm circles · 20 each way","Light lateral raises with 5s · 12","Easy standing press with 5s · 8","Wrist circles · 10 each way"],
           cool:["Cross-body shoulder stretch · 30 sec each","Overhead triceps stretch · 30 sec each","Forearm stretch · 30 sec each"] },
-  pump: { warm:["Arm circles · 20 each way","Light curls with 5s · 15","Push-ups · 5 easy"],
+  pump: { warm:["Arm circles · 20 each way","Light curls with 5s · 15","Easy standing press with 5s · 8"],
           cool:["Chest stretch in a doorway · 30 sec","Biceps stretch on the wall · 30 sec each","Overhead triceps stretch · 30 sec each"] }
 };
 function warmKind(i){ const f = (week[i].focus || "").toLowerCase(); return /pump/.test(f) ? "pump" : /back|pull|bicep/.test(f) ? "pull" : /shoulder/.test(f) ? "shoulders" : "push"; }
