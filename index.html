@@ -977,18 +977,7 @@ const EX_DEMOS = {};   // per-move clay demo clips published beside the page (Pr
  ["Standing dumbbell Arnold press","videos/arnold-press.mp4"],
  ["Standing dumbbell triceps kickback","videos/triceps-kickback.mp4"],
  ["Dumbbell concentration curl","videos/concentration-curl.mp4"],
- ["Dumbbell triceps kickback","videos/triceps-kickback.mp4"],
- // earlier floor program, so a phone that still has the old week can play its clip
- ["Neutral-grip dumbbell floor press","videos/neutral-grip-floor-press.mp4"],
- ["Deficit push-up (hands on dumbbells)","videos/deficit-push-up.mp4"],
- ["Dumbbell floor fly","videos/floor-fly.mp4"],
- ["Dumbbell pullover (lying on the floor)","videos/floor-pullover.mp4"],
- ["Half-kneeling single-arm dumbbell press","videos/half-kneeling-press.mp4"],
- ["Push-up","videos/push-up.mp4"],
- ["Prone Y-T raise","videos/prone-y-t-raise.mp4"],
- ["Dumbbell skull crusher (on the floor)","videos/skull-crusher.mp4"],
- ["Dumbbell squeeze press (on the floor)","videos/squeeze-press.mp4"],
- ["Close-grip push-up","videos/close-grip-push-up.mp4"]
+ ["Dumbbell triceps kickback","videos/triceps-kickback.mp4"]
 ].forEach(([n, src]) => EX_DEMOS[n.trim().replace(/\s+/g," ").toLowerCase()] = src);
 function exDemo(x){ return (x && (x.demo || EX_DEMOS[norm(x.name)])) || ""; }
 const isVideoFile = s => /\.(mp4|m4v|mov|webm)(\?|#|$)/i.test(s);
